@@ -48,6 +48,7 @@ const EN = {
   "p1.b3": "XGBoost / LightGBM forecasts with backtesting, FAOSTAT, World Bank and NASA POWER data",
   "p1.b4": "Solar & battery sizing, off-season cold storage simulated hour by hour",
   "p1.b5": "JWT + bcrypt auth, French / Tunisian derja interface (RTL), PostGIS, Docker",
+  "p1.att.tag": "Certificate of participation", "p1.att.date": "21 – 22 November 2026",
   "flow.1": "Land", "flow.2": "Climate & soil", "flow.4": "Optimised plan",
   "common.code": "Source code →", "common.live": "Live demo ↗",
   "p2.desc": "Pastry-shop management app in Flutter, secured with Firebase Auth and versioned Firestore rules. Live on Firebase Hosting, with GitHub Actions CI/CD and a controlled caching strategy.",
@@ -342,7 +343,7 @@ addEventListener("keydown", (e) => {
 const lb = $("#lightbox"), lbImg = $("img", lb);
 const openLb = (c) => { lbImg.src = c.dataset.full; lbImg.alt = $("h4", c).textContent; lb.hidden = false; };
 function closeLb() { lb.hidden = true; }
-$$(".cert").forEach((c) => {
+$$(".cert, .attest").forEach((c) => {
   c.addEventListener("click", () => openLb(c));
   c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(c); } });
 });
@@ -368,7 +369,7 @@ if (!reduce && finePointer) {
   });
   document.addEventListener("pointerleave", () => document.body.classList.remove("has-cursor"));
   (function follow() { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`; requestAnimationFrame(follow); })();
-  document.addEventListener("pointerover", (e) => ring.classList.toggle("hover", !!e.target.closest("a, button, .cert, .chips span, input")));
+  document.addEventListener("pointerover", (e) => ring.classList.toggle("hover", !!e.target.closest("a, button, .cert, .attest, .chips span, input")));
 
   // inclinaison 3D
   $$(".tilt").forEach((el) => {
