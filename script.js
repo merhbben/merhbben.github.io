@@ -191,7 +191,7 @@ Status: <span class="k">● available</span> for an internship or opportunity`),
   projects: () =>
 `<span class="g">★</span> ${L("https://github.com/merhbben/hackathon-kizuna", "TuniNō")}       <span class="m">${t("agriculture durable · Top 16/117", "sustainable agriculture · Top 16/117")}</span>
   <b>${t("Infra réseau", "Network infra")}</b>  <span class="m">GNS3 · OSPF · Prometheus · Grafana</span>
-  ${L("https://github.com/merhbben/EnjoySweets", "EnjoySweets")}  <span class="m">Flutter · Firebase · CI/CD</span>
+  ${L("https://enjoy-34564.web.app", "EnjoySweets")}  <span class="m">Flutter · Firebase · CI/CD</span>
   ${L("https://github.com/merhbben/LA-PAIX", "LA-PAIX")}      <span class="m">Laravel · ${t("audit & rôles", "audit & roles")}</span>
   ${L("https://github.com/merhbben/autoloc", "AutoLoc")}      <span class="m">Spring Boot · REST</span>`,
   certs: () =>
