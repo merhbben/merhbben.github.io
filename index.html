@@ -73,7 +73,7 @@
         <ul class="hero-meta">
           <li><b>Top 16</b><span data-i18n="meta.hack">/ 117 équipes · hackathon</span></li>
           <li><b data-count="3">0</b><span data-i18n="meta.certs">certifications Cisco</span></li>
-          <li><b data-count="4">0</b><span data-i18n="meta.projects">projets en ligne</span></li>
+          <li><b data-count="5">0</b><span data-i18n="meta.projects">projets réalisés</span></li>
         </ul>
       </div>
 
@@ -250,6 +250,48 @@
         </div>
       </article>
 
+      <article class="feat feat-net glow reveal" id="infra">
+        <div class="feat-info">
+          <div class="pills">
+            <span class="pill pill-mint" data-i18n="p5.tag">Projet d'équipe · ESPRIT</span>
+          </div>
+          <h3 data-i18n="p5.title">Infrastructure réseau <span class="nw">multi-zones</span></h3>
+          <p class="tagline" data-i18n="p5.tagline">Du routage à la supervision, une infrastructure d'entreprise complète.</p>
+          <p data-i18n="p5.desc">Conception et déploiement en équipe d'une infrastructure distribuée, émulée sous <b>GNS3</b> : quatre zones (Web, IT, base de données, NFS) reliées par un backbone <b>OSPF</b>, avec des services Linux supervisés en temps réel.</p>
+          <ul class="bullets">
+            <li data-i18n="p5.b1">Topologie multi-zones : routeurs, switchs, segmentation VLAN, adressage VLSM</li>
+            <li data-i18n="p5.b2">Routage statique et dynamique (OSPF), DHCP, translation NAT / PAT</li>
+            <li data-i18n="p5.b3">Serveur web Apache relié à une base MySQL</li>
+            <li data-i18n="p5.b4">Partage de fichiers NFS avec gestion des utilisateurs et des permissions</li>
+            <li data-i18n="p5.b5">Supervision Prometheus et Grafana avec alertes, déploiement automatisé en Shell</li>
+          </ul>
+          <div class="chips">
+            <span>GNS3</span><span>Cisco IOS</span><span>OSPF</span><span>VLAN</span><span>NAT / PAT</span><span>Linux</span><span>Apache</span><span>MySQL</span><span>NFS</span><span>Prometheus</span><span>Grafana</span><span>Shell</span>
+          </div>
+        </div>
+
+        <div class="feat-visual">
+          <div class="shots">
+            <button type="button" class="shot shot-main" data-full="assets/infra-topologie.jpg">
+              <img src="assets/infra-topologie.jpg" alt="Topologie GNS3 : quatre routeurs de zone reliés entre eux et à Internet" width="1179" height="614" loading="lazy" />
+              <span class="mono" data-i18n="p5.s1">Topologie GNS3</span>
+            </button>
+            <button type="button" class="shot" data-full="assets/infra-adressage.jpg">
+              <img src="assets/infra-adressage.jpg" alt="Plan d'adressage IP VLSM et plages DHCP par département" width="1179" height="907" loading="lazy" />
+              <span class="mono" data-i18n="p5.s2">Adressage</span>
+            </button>
+            <button type="button" class="shot" data-full="assets/infra-grafana.jpg">
+              <img src="assets/infra-grafana.jpg" alt="Tableau de bord Grafana Node Exporter" width="1179" height="552" loading="lazy" />
+              <span class="mono" data-i18n="p5.s3">Grafana</span>
+            </button>
+            <button type="button" class="shot" data-full="assets/infra-prometheus.jpg">
+              <img src="assets/infra-prometheus.jpg" alt="Cibles Prometheus toutes actives" width="1179" height="582" loading="lazy" />
+              <span class="mono" data-i18n="p5.s4">Prometheus</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
       <div class="proj-grid">
         <article class="proj glow tilt reveal">
           <div class="proj-art art-a"><span class="proj-ico">🍰</span><span class="badge-live mono"><i></i>LIVE</span></div>
@@ -376,7 +418,7 @@
         <li class="reveal">
           <time class="mono">2026</time>
           <h4 data-i18n="j2.t">Projets académiques et professionnels</h4>
-          <p data-i18n="j2.d">AutoLoc (Spring Boot, module ASI), LA-PAIX (Laravel), EnjoySweets (Flutter, déployé en production).</p>
+          <p data-i18n="j2.d">Infrastructure réseau multi-zones (GNS3, Prometheus, Grafana), AutoLoc (Spring Boot, module ASI), LA-PAIX (Laravel), EnjoySweets (Flutter, déployé en production).</p>
         </li>
         <li class="reveal">
           <time class="mono" data-i18n="j3.time">En cours</time>

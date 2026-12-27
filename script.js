@@ -24,7 +24,7 @@ const EN = {
   "hero.kicker": "Cybersecurity & Cloud Engineering · ESPRIT",
   "hero.lead": "I build <b>secure</b>, <b>cloud-ready</b> applications: from the network to deployment, through the API and the AI model.",
   "hero.cta1": "See my projects", "hero.cv": "My resume",
-  "meta.hack": "/ 117 teams · hackathon", "meta.certs": "Cisco certifications", "meta.projects": "projects online",
+  "meta.hack": "/ 117 teams · hackathon", "meta.certs": "Cisco certifications", "meta.projects": "projects built",
   "term.hint": "interactive · type help",
   "profil.title": "Profile",
   "about.p1": "<b>Cybersecurity & Cloud Engineering</b> student at <b>ESPRIT</b>. I love projects where code meets a real problem.",
@@ -50,6 +50,15 @@ const EN = {
   "p1.b5": "JWT + bcrypt auth, French / Tunisian derja interface (RTL), PostGIS, Docker",
   "p1.att.tag": "Certificate of participation", "p1.att.date": "21 – 22 November 2026",
   "flow.1": "Land", "flow.2": "Climate & soil", "flow.4": "Optimised plan",
+  "p5.tag": "Team project · ESPRIT", "p5.title": "Multi-zone network infrastructure",
+  "p5.tagline": "From routing to monitoring, a complete enterprise infrastructure.",
+  "p5.desc": "Team design and deployment of a distributed infrastructure emulated in <b>GNS3</b>: four zones (Web, IT, database, NFS) connected by an <b>OSPF</b> backbone, with Linux services monitored in real time.",
+  "p5.b1": "Multi-zone topology: routers, switches, VLAN segmentation, VLSM addressing",
+  "p5.b2": "Static and dynamic routing (OSPF), DHCP, NAT / PAT translation",
+  "p5.b3": "Apache web server connected to a MySQL database",
+  "p5.b4": "NFS file sharing with user and permission management",
+  "p5.b5": "Prometheus and Grafana monitoring with alerts, deployment automated in Shell",
+  "p5.s1": "GNS3 topology", "p5.s2": "Addressing", "p5.s3": "Grafana", "p5.s4": "Prometheus",
   "common.code": "Source code →", "common.live": "Live demo ↗",
   "p2.desc": "Pastry-shop management app in Flutter, secured with Firebase Auth and versioned Firestore rules. Live on Firebase Hosting, with GitHub Actions CI/CD and a controlled caching strategy.",
   "p3.desc": "Laravel app to control raw-material consumption for restaurants, hotels and bars: versioned recipes, stock & inventory, theoretical vs. actual variance, KPI dashboards, audit log and role management.",
@@ -63,7 +72,7 @@ const EN = {
   "journey.title": "Journey",
   "j1.t": "Kizuna (絆) Hackathon Tunisia × Japan: Top 16 / 117 teams", "j1.d": "Designed and built TuniNō, a sustainable-agriculture platform for the ministry and farmers.",
   "j4.t": "Cisco Networking Academy certifications", "j4.d": "Introduction to Cybersecurity, CCNA: Introduction to Networks, AI Power User Launchpad.",
-  "j2.t": "Academic & professional projects", "j2.d": "AutoLoc (Spring Boot, ASI module), LA-PAIX (Laravel), EnjoySweets (Flutter, deployed to production).",
+  "j2.t": "Academic & professional projects", "j2.d": "Multi-zone network infrastructure (GNS3, Prometheus, Grafana), AutoLoc (Spring Boot, ASI module), LA-PAIX (Laravel), EnjoySweets (Flutter, deployed to production).",
   "j3.time": "Ongoing", "j3.t": "Engineering degree, Cybersecurity & Cloud Engineering, ESPRIT", "j3.d": "Private Higher School of Engineering and Technology, Tunis.",
   "contact.title": "Let's build something <span class=\"grad\">secure</span>.",
   "contact.text": "I'm looking for an internship or a first role in cybersecurity, cloud engineering or secure software development. Let's talk about your project.",
@@ -105,7 +114,7 @@ function runBoot(done) {
   document.body.classList.add("booting");
   const lines = [
     t("Initialisation du portfolio v2.0", "Initialising portfolio v2.0"),
-    t("Montage de /projets (4)", "Mounting /projects (4)"),
+    t("Montage de /projets (5)", "Mounting /projects (5)"),
     t("Vérification des certificats Cisco (3)… valides", "Verifying Cisco certificates (3)… valid"),
     t("Connexion TLS sécurisée · pare-feu actif", "Secure TLS connection · firewall up"),
     t("Bienvenue.", "Welcome."),
@@ -181,6 +190,7 @@ Status: <span class="k">● available</span> for an internship or opportunity`),
 <span class="k">mobile</span>     Flutter · Firebase`,
   projects: () =>
 `<span class="g">★</span> ${L("https://github.com/merhbben/hackathon-kizuna", "TuniNō")}       <span class="m">${t("agriculture durable · Top 16/117", "sustainable agriculture · Top 16/117")}</span>
+  <b>${t("Infra réseau", "Network infra")}</b>  <span class="m">GNS3 · OSPF · Prometheus · Grafana</span>
   ${L("https://github.com/merhbben/EnjoySweets", "EnjoySweets")}  <span class="m">Flutter · Firebase · CI/CD</span>
   ${L("https://github.com/merhbben/LA-PAIX", "LA-PAIX")}      <span class="m">Laravel · ${t("audit & rôles", "audit & roles")}</span>
   ${L("https://github.com/merhbben/autoloc", "AutoLoc")}      <span class="m">Spring Boot · REST</span>`,
@@ -301,6 +311,7 @@ function buildCmdk() {
     ["👤", t("Profil", "Profile"), "#", go("profil")],
     ["🚀", t("Projets", "Projects"), "#", go("projects")],
     ["🏆", "TuniNō · Top 16/117", "#", go("projects")],
+    ["🌐", t("Infrastructure réseau", "Network infrastructure"), "#", go("infra")],
     ["🛠️", t("Compétences", "Skills"), "#", go("skills")],
     ["📜", "Certifications", "#", go("certs")],
     ["🧭", t("Parcours", "Journey"), "#", go("journey")],
@@ -310,8 +321,8 @@ function buildCmdk() {
     ["🌐", t("Switch to English", "Passer en français"), "⇄", () => applyLang(lang === "fr" ? "en" : "fr")],
     [">_", t("Ouvrir le terminal", "Open the terminal"), "#", () => { $("#term").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => tin.focus({ preventScroll: true }), 400); }],
   ];
-  if (hasCv) items.splice(7, 0, ["📄", t("Télécharger mon CV", "Download my resume"), "↗", open(CONFIG.cv)]);
-  if (CONFIG.email) items.splice(7, 0, ["📧", CONFIG.email, "@", () => (location.href = "mailto:" + CONFIG.email)]);
+  if (hasCv) items.splice(8, 0, ["📄", t("Télécharger mon CV", "Download my resume"), "↗", open(CONFIG.cv)]);
+  if (CONFIG.email) items.splice(8, 0, ["📧", CONFIG.email, "@", () => (location.href = "mailto:" + CONFIG.email)]);
   if (!cmdk.hidden) renderCmdk();
 }
 function renderCmdk() {
@@ -341,9 +352,9 @@ addEventListener("keydown", (e) => {
 
 // ---------- Agrandissement des certificats ----------
 const lb = $("#lightbox"), lbImg = $("img", lb);
-const openLb = (c) => { lbImg.src = c.dataset.full; lbImg.alt = $("h4", c).textContent; lb.hidden = false; };
+const openLb = (c) => { lbImg.src = c.dataset.full; lbImg.alt = $("h4", c)?.textContent || $("img", c).alt; lb.hidden = false; };
 function closeLb() { lb.hidden = true; }
-$$(".cert, .attest").forEach((c) => {
+$$(".cert, .attest, .shot").forEach((c) => {
   c.addEventListener("click", () => openLb(c));
   c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(c); } });
 });

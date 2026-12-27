@@ -277,6 +277,18 @@ body.booting .hero-left > *, body.booting .hero-right { animation-play-state: pa
 .pipeline span.hot { color: #05070c; background: var(--grad); font-weight: 700; }
 .pipeline i { font-style: normal; color: var(--mint); }
 
+/* ---------- infrastructure réseau : captures ---------- */
+.feat-net { margin-top: 1.2rem; scroll-margin-top: 100px; }
+.feat-net h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; margin-bottom: .5rem; }
+.nw { white-space: nowrap; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.shot { display: flex; flex-direction: column; padding: 0; border-radius: 12px; border: 1px solid var(--line2); overflow: hidden; background: #080b13; color: var(--muted); cursor: zoom-in; outline: none; transition: border-color .3s, color .3s; }
+.shot:hover, .shot:focus-visible { border-color: var(--mint); color: #fff; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.shot span { padding: .45rem .5rem; font-size: .7rem; text-align: center; }
+.shot-main { grid-column: 1 / -1; }
+.shot-main img { aspect-ratio: auto; }
+
 /* ---------- cartes projets ---------- */
 .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.2rem; }
 .proj { display: flex; flex-direction: column; border-radius: var(--r); border: 1px solid var(--line); overflow: hidden; background: rgba(255, 255, 255, .025); }
